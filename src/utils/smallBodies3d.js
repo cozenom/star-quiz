@@ -25,12 +25,13 @@ export const SMALL_BODY_GROUP_COLORS = {
     comet: '#67e8f9',
     other: '#9ca3af',
 };
-// Their real colours, for true colour mode (setTrueColor): sunlit surface
-// tints from each group's usual spectral types. S-types (reddish grey)
-// among the near-Earth ones and the inner belt, C-types (neutral) further
-// out, red-sloped P/D-types among the Hildas and Trojans, red centaurs
-// and Kuiper belt objects, dark comet nuclei. All much alike: the
-// differences are subtle to the eye.
+// Their real colours, for true colour mode (setTrueColor): measured where
+// small_bodies.json has them (true_colours: each point's own from its Gaia
+// spectrum, groups' and parts' means; see build_small_bodies.py), else
+// these sunlit surface tints from each group's usual spectral types: red
+// centaurs and Kuiper belt objects, dark comet nuclei (Gaia measured
+// almost none of them). All much alike: the differences are subtle to
+// the eye.
 export const SMALL_BODY_TRUE_COLORS = {
     main: '#9a948b',
     hilda: '#958a7f',
@@ -41,7 +42,14 @@ export const SMALL_BODY_TRUE_COLORS = {
     comet: '#8c847c',
     other: '#9a948b',
 };
-export const smallBodyColor = (groupId, trueColor) => (trueColor ? SMALL_BODY_TRUE_COLORS : SMALL_BODY_GROUP_COLORS)[groupId];
+// meta: small_bodies.json (its measured colours); partId: a part of the group
+export const smallBodyColor = (groupId, trueColor, meta = null, partId = null) => {
+    if (!trueColor) return SMALL_BODY_GROUP_COLORS[groupId];
+    const measured = meta?.true_colours;
+    return (partId && measured?.parts?.[`${groupId}:${partId}`]) ?? measured?.groups?.[groupId] ?? SMALL_BODY_TRUE_COLORS[groupId];
+};
+// No measured colour of its own (small_bodies.bin colour byte)
+const NO_COLOR = 255;
 // Raw hex values, like the planet dots (no colour management)
 const rawColor = (css) => new THREE.Color().setHex(new THREE.Color(css).getHex(), THREE.LinearSRGBColorSpace);
 // Per tier (default, more): point size (CSS px) and opacity. The "more"
@@ -83,7 +91,12 @@ const vertexShader = `
     // Named so attribute 0 is always bound (some drivers are slow without).
     attribute vec3 elementsB;  // node, w, M at epoch (0..1 of a turn)
     attribute float aPart;     // part of its group (small_bodies.json subgroup_ids), 255 none
+    attribute float aColor;    // its true colour (true_colours.palette), 255 none
     uniform float uPartHidden[${MAX_PARTS}];  // 1: that part is switched off
+    uniform sampler2D uPalette;  // true_colours.palette, raw sRGB bytes
+    uniform float uUsePalette;   // 1: true colour mode
+    uniform vec3 uColor;
+    varying vec3 vColor;
     uniform vec2 uLogA;        // ln a range (AU)
     uniform float uDays;       // days since the elements' epoch
     uniform float uSize;
@@ -135,21 +148,24 @@ const vertexShader = `
         float ce = ${Math.cos(OBLIQUITY_RAD).toFixed(9)}, se = ${Math.sin(OBLIQUITY_RAD).toFixed(9)};
         vec3 scenePos = vec3(x, se * y + ce * z, -(ce * y - se * z));
 
+        vColor = uUsePalette > 0.5 && aColor < ${NO_COLOR}.0
+            ? texelFetch(uPalette, ivec2(int(aColor), 0), 0).rgb
+            : uColor;
         gl_PointSize = uSize;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(scenePos, 1.0);
     }
 `;
 
 const fragmentShader = `
-    uniform vec3 uColor;
     uniform float uAlpha;
     uniform float uDim;
     uniform float uFade;
+    varying vec3 vColor;
     void main() {
         float r = length(gl_PointCoord - 0.5) * 2.0;
         float alpha = (1.0 - smoothstep(0.6, 1.0, r)) * max(uAlpha * uDim, ${MIN_ALPHA}) * uFade;
         if (alpha < 0.001) discard;
-        vec3 color = pow(uColor, vec3(2.2));  // sRGB tint -> linear, like the planet dots
+        vec3 color = pow(vColor, vec3(2.2));  // sRGB tint -> linear, like the planet dots
         gl_FragColor = vec4(color, alpha);
     }
 `;
@@ -216,15 +232,16 @@ function orbitParts(groupId) {
 }
 
 // meta: small_bodies.json. Returns
-//   addTier(tierIndex, rows: Uint16Array, parts: Uint8Array): draw a tier's
-//     points (0 default, 1 more)
+//   addTier(tierIndex, rows: Uint16Array, parts: Uint8Array, colors: Uint8Array):
+//     draw a tier's points (0 default, 1 more)
 //   hasTier(tierIndex), update(date), setFade(f), setCameraDistance(au), setVisible(on),
 //   setGroupVisible(groupId, on), setTierVisible(tierIndex, on),
 //   setGroupOrbits(groupId, on): draw every orbit of a group (default tier)
 //   setPartVisible(groupId, sub, on): one part of a group (small_bodies.json
 //     subgroup_ids: a belt zone, a comet family...), dots and orbit lines
-//   setTrueColor(on): dots in their real colours (SMALL_BODY_TRUE_COLORS),
-//     or the groups' key colours (orbit lines keep theirs)
+//   setTrueColor(on): dots in their real colours (each its own measured one,
+//     else its group's: smallBodyColor), or the groups' key colours (orbit
+//     lines keep theirs)
 //   pick(camera, width, height, x, y, radiusPx) -> {index, groupId, position} | null
 //     (the default tier's point nearest a screen point; index into its rows
 //     and small_bodies_names.json), dispose()
@@ -233,10 +250,21 @@ export function buildSmallBodyCloud(scene, meta, pixelRatio) {
     scene.add(group);
     const logA = meta.encoding.ranges[meta.encoding.fields.indexOf('log_a')];
     // Shared by every group's material
+    // The points' measured colours: 256 x 1 raw sRGB bytes (no colour
+    // management, as rawColor), read by index in the vertex shader
+    const paletteBytes = new Uint8Array(256 * 4);
+    (meta.true_colours?.palette ?? []).forEach((hex, k) => {
+        const c = new THREE.Color(hex);  // sRGB hex -> 0..1 as written
+        paletteBytes.set([...c.toArray().map(v => Math.round(v * 255)), 255], k * 4);
+    });
+    const palette = new THREE.DataTexture(paletteBytes, 256, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
+    palette.needsUpdate = true;
     const shared = {
         uLogA: { value: new THREE.Vector2(logA[0], logA[1]) },
         uDays: { value: 0 },
         uFade: { value: 1 },
+        uPalette: { value: palette },
+        uUsePalette: { value: 0 },
     };
     const objects = [];  // {points, tier, groupId}
     let trueColor = false;
@@ -362,8 +390,10 @@ export function buildSmallBodyCloud(scene, meta, pixelRatio) {
         applyVisibility();
     };
 
-    // parts: one byte per point, its part (see setPartVisible)
-    const addTier = (tier, data, parts) => {
+    // parts: one byte per point, its part (see setPartVisible); colors: one
+    // byte per point, its true colour (null: none of their own)
+    const addTier = (tier, data, parts, colors = null) => {
+        colors ??= new Uint8Array(parts.length).fill(NO_COLOR);
         if (objects.some(o => o.tier === tier)) return;
         if (tier === 0) {
             pickRows = data;
@@ -378,6 +408,7 @@ export function buildSmallBodyCloud(scene, meta, pixelRatio) {
             // A view into the file's buffer, no copy
             const rows = data.subarray(start * FIELDS_PER_POINT, (start + count) * FIELDS_PER_POINT);
             const pointParts = parts.subarray(start, start + count);
+            const pointColors = colors.subarray(start, start + count);
             start += count;
             const buffer = new THREE.InterleavedBuffer(rows, FIELDS_PER_POINT);
             const geometry = new THREE.BufferGeometry();
@@ -385,6 +416,7 @@ export function buildSmallBodyCloud(scene, meta, pixelRatio) {
             geometry.setAttribute('position', new THREE.InterleavedBufferAttribute(buffer, 3, 0, true));
             geometry.setAttribute('elementsB', new THREE.InterleavedBufferAttribute(buffer, 3, 3, true));
             geometry.setAttribute('aPart', new THREE.BufferAttribute(pointParts, 1));
+            geometry.setAttribute('aColor', new THREE.BufferAttribute(pointColors, 1));
             const material = new THREE.ShaderMaterial({
                 uniforms: {
                     ...shared,
@@ -393,7 +425,7 @@ export function buildSmallBodyCloud(scene, meta, pixelRatio) {
                     uDim: { value: 1 },
                     uMeanMotion: { value: (RESONANT_RATE[id] ?? 0) * JUPITER_RATE },
                     uPartHidden: partHidden.get(id),
-                    uColor: { value: rawColor(smallBodyColor(id, trueColor)) },
+                    uColor: { value: rawColor(smallBodyColor(id, trueColor, meta)) },
                 },
                 vertexShader,
                 fragmentShader,
@@ -446,7 +478,8 @@ export function buildSmallBodyCloud(scene, meta, pixelRatio) {
         setTrueColor: (on) => {
             if (on === trueColor) return;
             trueColor = on;
-            for (const { points, groupId } of objects) points.material.uniforms.uColor.value.copy(rawColor(smallBodyColor(groupId, on)));
+            shared.uUsePalette.value = on ? 1 : 0;
+            for (const { points, groupId } of objects) points.material.uniforms.uColor.value.copy(rawColor(smallBodyColor(groupId, on, meta)));
         },
         dispose: () => {
             for (const parts of orbitLines.values()) {
@@ -456,6 +489,7 @@ export function buildSmallBodyCloud(scene, meta, pixelRatio) {
                 }
             }
             scene.remove(group);
+            palette.dispose();
             for (const { points } of objects) {
                 points.geometry.dispose();
                 points.material.dispose();

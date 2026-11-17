@@ -327,9 +327,15 @@ function App() {
             .then(([meta, buffer, historyBuffer, orbitData]) => {
                 if (historyBuffer) attachSmallBodyHistory(meta, historyBuffer);
                 if (orbitData) attachSmallBodyOrbits(meta, orbitData);
-                // Rows of 6 uint16 elements, then one part byte per point
+                // Rows of 6 uint16 elements, then one part byte and one
+                // true colour byte per point (an older file: no colours)
                 const count = meta.tiers[0].count;
-                const data = { meta, points: new Uint16Array(buffer, 0, count * 6), parts: new Uint8Array(buffer, count * 12, count) };
+                const data = {
+                    meta,
+                    points: new Uint16Array(buffer, 0, count * 6),
+                    parts: new Uint8Array(buffer, count * 12, count),
+                    colors: buffer.byteLength >= count * 14 ? new Uint8Array(buffer, count * 13, count) : null,
+                };
                 setSmallBodies(data);
                 return data;
             })

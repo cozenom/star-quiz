@@ -146,7 +146,7 @@ function RegionInfoCard({ regionId, meta, bodies, time, hiddenParts, onTogglePar
             )}
 
             {info.parts.map(part => {
-                const swatch = part.color ?? smallBodyColor(regionId, trueColors);
+                const swatch = part.color ?? smallBodyColor(regionId, trueColors, meta, part.id);
                 const key = `${regionId}:${part.id}`;
                 const hidden = hiddenParts.has(key);
                 return (

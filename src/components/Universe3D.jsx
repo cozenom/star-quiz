@@ -896,7 +896,7 @@ function Universe3D({ constellationData, stars3d, planetFacts, moonsData, smallB
         // Unnamed asteroids and comets: a point cloud placed on the GPU. The
         // default tier now; the "more" tier when asked (see showAllAsteroids)
         const cloud = solar && smallBodies ? buildSmallBodyCloud(solarLayer.scene, smallBodies.meta, pixelRatio) : null;
-        cloud?.addTier(0, smallBodies.points, smallBodies.parts);
+        cloud?.addTier(0, smallBodies.points, smallBodies.parts, smallBodies.colors);
         cloud?.update(new Date(clockRef.current.time));
         const earthPosition = new THREE.Vector3();
         if (solar?.byId.has('Earth')) earthPosition.copy(solar.byId.get('Earth').position).divideScalar(AU_PER_LY);
@@ -3094,7 +3094,11 @@ function Universe3D({ constellationData, stars3d, planetFacts, moonsData, smallB
                 .then(buffer => {
                     setMoreTier('loaded');
                     const count = smallBodies.meta.tiers[1].count;
-                    return { rows: new Uint16Array(buffer, 0, count * 6), parts: new Uint8Array(buffer, count * 12, count) };
+                    return {
+                        rows: new Uint16Array(buffer, 0, count * 6),
+                        parts: new Uint8Array(buffer, count * 12, count),
+                        colors: buffer.byteLength >= count * 14 ? new Uint8Array(buffer, count * 13, count) : null,
+                    };
                 })
                 .catch(error => {
                     console.error('Error loading more asteroids:', error);
@@ -3106,7 +3110,7 @@ function Universe3D({ constellationData, stars3d, planetFacts, moonsData, smallB
         }
         // Added even if switched off meanwhile: it stays hidden until on
         moreTierRef.current.then(data => {
-            if (data && sceneRef.current?.cloud === cloud) cloud.addTier(1, data.rows, data.parts);
+            if (data && sceneRef.current?.cloud === cloud) cloud.addTier(1, data.rows, data.parts, data.colors);
         });
     }, [showAllAsteroids, starBuffers, planetFacts, moonsData, smallBodies]);
 
@@ -3192,7 +3196,7 @@ function Universe3D({ constellationData, stars3d, planetFacts, moonsData, smallB
         .filter(g => !hiddenGroups.has(g.id))
         .map(g => ({
             key: g.id,
-            swatch: <span className="universe-3d-swatch" style={{ background: smallBodyColor(g.id, trueColors) }} />,
+            swatch: <span className="universe-3d-swatch" style={{ background: smallBodyColor(g.id, trueColors, smallBodies.meta) }} />,
             name: g.name,
             onClick: SMALL_BODY_REGIONS[g.id] ? () => { selectStar(null); setSelectedRegion(g.id); } : undefined,
         })) : [];
@@ -3426,7 +3430,7 @@ function Universe3D({ constellationData, stars3d, planetFacts, moonsData, smallB
                                                         return next;
                                                     })}
                                                 />
-                                                <span className="universe-3d-swatch" style={{ background: smallBodyColor(g.id, trueColors) }} />
+                                                <span className="universe-3d-swatch" style={{ background: smallBodyColor(g.id, trueColors, smallBodies.meta) }} />
                                                 {g.name}
                                             </label>
                                         ))}
