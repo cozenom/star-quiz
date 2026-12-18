@@ -3585,7 +3585,7 @@ function Universe3D({ constellationData, stars3d, planetFacts, moonsData, smallB
                     </label>
                     <label
                         className="universe-3d-checkbox"
-                        title="26 black holes of stars: Gaia BH1, BH2 and BH3, dormant, found from the wobble of the star going round each; 21 fed by theirs (Cygnus X-1, V404 Cygni, MAXI J1820+070, GRS 1915+105 and BlackCAT's other 17 confirmed), with discs and spin; on their measured orbits, moving with the clock; OGLE-2011-BLG-0462, a lone one found by the starlight it bent; and Omega Centauri's, at the cluster's heart. Fly close to see the black hole's shadow and the light bent round it"
+                        title="49 black holes of stars: Gaia BH1 to BH26, dormant, found from the wobble of the star going round each (Gaia DR4, 2026); 21 fed by theirs (Cygnus X-1, V404 Cygni, MAXI J1820+070, GRS 1915+105 and BlackCAT's other 17 confirmed), with discs and spin; on their measured orbits, moving with the clock; OGLE-2011-BLG-0462, a lone one found by the starlight it bent; and Omega Centauri's, at the cluster's heart. Fly close to see the black hole's shadow and the light bent round it"
                     >
                         <input
                             type="checkbox"

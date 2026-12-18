@@ -19,68 +19,68 @@
    "files": [
     {
      "file": "stars_far_0_0.bin",
-     "count": 1661092
+     "count": 1661091
     }
    ],
-   "count": 1661092,
+   "count": 1661091,
    "g_max": 11.5
   },
   {
    "files": [
     {
      "file": "stars_far_1_0.bin",
-     "count": 2267930
+     "count": 2267928
     },
     {
      "file": "stars_far_1_1.bin",
-     "count": 2267930
+     "count": 2267928
     }
    ],
-   "count": 4535860,
+   "count": 4535856,
    "g_max": 13.0
   },
   {
    "files": [
     {
      "file": "stars_far_2_0.bin",
-     "count": 2517669
+     "count": 2517668
     },
     {
      "file": "stars_far_2_1.bin",
-     "count": 2517669
+     "count": 2517668
     },
     {
      "file": "stars_far_2_2.bin",
-     "count": 2517668
+     "count": 2517667
     }
    ],
-   "count": 7553006,
+   "count": 7553003,
    "g_max": 14.0
   },
   {
    "files": [
     {
      "file": "stars_far_3_0.bin",
-     "count": 2728056
+     "count": 2728055
     },
     {
      "file": "stars_far_3_1.bin",
-     "count": 2728056
+     "count": 2728055
     },
     {
      "file": "stars_far_3_2.bin",
-     "count": 2728056
+     "count": 2728054
     },
     {
      "file": "stars_far_3_3.bin",
-     "count": 2728055
+     "count": 2728054
     },
     {
      "file": "stars_far_3_4.bin",
-     "count": 2728055
+     "count": 2728054
     }
    ],
-   "count": 13640278,
+   "count": 13640272,
    "g_max": 15.0
   },
   {
@@ -99,15 +99,15 @@
     },
     {
      "file": "stars_far_4_3.bin",
-     "count": 2504472
+     "count": 2504471
     },
     {
      "file": "stars_far_4_4.bin",
-     "count": 2504472
+     "count": 2504471
     },
     {
      "file": "stars_far_4_5.bin",
-     "count": 2504472
+     "count": 2504471
     },
     {
      "file": "stars_far_4_6.bin",
@@ -118,14 +118,14 @@
      "count": 2504471
     }
    ],
-   "count": 20035774,
+   "count": 20035771,
    "g_max": 16.0
   },
   {
    "files": [
     {
      "file": "stars_far_5_0.bin",
-     "count": 2557424
+     "count": 2557423
     },
     {
      "file": "stars_far_5_1.bin",
@@ -136,7 +136,7 @@
      "count": 2557423
     }
    ],
-   "count": 7672270,
+   "count": 7672269,
    "g_max": 22.0
   }
  ]

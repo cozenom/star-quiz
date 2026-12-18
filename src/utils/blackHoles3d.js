@@ -2,7 +2,7 @@
 // Star_Data/scripts/build_black_holes.py, which checks each orbit against
 // the star's measured radial velocities, conjunction or mass function),
 // each with a star going round it on its published orbit, moving with the
-// clock. Dormant (kind 'dormant': Gaia BH1-3, found from the star's wobble
+// clock. Dormant (kind 'dormant': Gaia BH1-26 of Gaia DR4, found from the star's wobble
 // in Gaia's measurements) or fed (kind 'fed', X-ray binaries: Cygnus X-1,
 // V404 Cygni: the star's gas spiralling into a disc round the spinning
 // black hole), or lone (kind 'lone': OGLE-2011-BLG-0462, no star, found by
@@ -46,7 +46,7 @@
 // out, as the stars'), seen from Earth at the clock's date.
 //
 // The view's camera is in ly from the Sun (JS doubles): ~2 km steps at
-// 1,500-2,000 ly (BH1, BH3), ~4 km at 3,800 (BH2), too coarse this close to
+// 1,500-2,000 ly (BH1, BH3), ~4 km at 3,800 (BH2), more farther out: too coarse this close to
 // a hole. Riding along with one, the camera's place from it is kept exactly
 // instead (Universe3D's bhView, update's view), and this layer's camera,
 // the lens pass and the close-up's names take that.
