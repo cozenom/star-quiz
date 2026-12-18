@@ -1,5 +1,5 @@
 {
- "source": "Star_Data/scripts/build_far_stars.py: Gaia DR3 (ESA/Gaia/DPAC), parallax >= 20x its error, RUWE < 1.4, beyond 100 pc, minus stars drawn elsewhere (stars_3d.json, stars_gaia.bin, cluster members, stars_rrlyrae.bin, black holes' stars)",
+ "source": "Star_Data/scripts/build_far_stars.py: Gaia DR4 (ESA/Gaia/DPAC), parallax less its tentative bias >= 20x its error, RUWE < 1.4 (binaries: their DR4 solution), beyond 100 pc, minus stars drawn elsewhere (stars_3d.json, stars_gaia.bin, cluster members, stars_rrlyrae.bin, black holes' stars)",
  "layout": "per file: int16 x,y,z (ly, scene frame) for all stars, then uint8 absMag, uint8 B-V, uint8 E(BP-RP)",
  "abs_mag": {
   "min": -12.0,
@@ -19,104 +19,124 @@
    "files": [
     {
      "file": "stars_far_0_0.bin",
-     "count": 1413139
+     "count": 1661092
     }
    ],
-   "count": 1413139,
+   "count": 1661092,
    "g_max": 11.5
   },
   {
    "files": [
     {
      "file": "stars_far_1_0.bin",
-     "count": 1949772
+     "count": 2267930
     },
     {
      "file": "stars_far_1_1.bin",
-     "count": 1949772
+     "count": 2267930
     }
    ],
-   "count": 3899544,
+   "count": 4535860,
    "g_max": 13.0
   },
   {
    "files": [
     {
      "file": "stars_far_2_0.bin",
-     "count": 2066195
+     "count": 2517669
     },
     {
      "file": "stars_far_2_1.bin",
-     "count": 2066195
+     "count": 2517669
     },
     {
      "file": "stars_far_2_2.bin",
-     "count": 2066194
+     "count": 2517668
     }
    ],
-   "count": 6198584,
+   "count": 7553006,
    "g_max": 14.0
   },
   {
    "files": [
     {
      "file": "stars_far_3_0.bin",
-     "count": 2709105
+     "count": 2728056
     },
     {
      "file": "stars_far_3_1.bin",
-     "count": 2709104
+     "count": 2728056
     },
     {
      "file": "stars_far_3_2.bin",
-     "count": 2709104
+     "count": 2728056
     },
     {
      "file": "stars_far_3_3.bin",
-     "count": 2709104
+     "count": 2728055
+    },
+    {
+     "file": "stars_far_3_4.bin",
+     "count": 2728055
     }
    ],
-   "count": 10836417,
+   "count": 13640278,
    "g_max": 15.0
   },
   {
    "files": [
     {
      "file": "stars_far_4_0.bin",
-     "count": 2400784
+     "count": 2504472
     },
     {
      "file": "stars_far_4_1.bin",
-     "count": 2400784
+     "count": 2504472
     },
     {
      "file": "stars_far_4_2.bin",
-     "count": 2400783
+     "count": 2504472
     },
     {
      "file": "stars_far_4_3.bin",
-     "count": 2400783
+     "count": 2504472
     },
     {
      "file": "stars_far_4_4.bin",
-     "count": 2400783
+     "count": 2504472
+    },
+    {
+     "file": "stars_far_4_5.bin",
+     "count": 2504472
+    },
+    {
+     "file": "stars_far_4_6.bin",
+     "count": 2504471
+    },
+    {
+     "file": "stars_far_4_7.bin",
+     "count": 2504471
     }
    ],
-   "count": 12003917,
+   "count": 20035774,
    "g_max": 16.0
   },
   {
    "files": [
     {
      "file": "stars_far_5_0.bin",
-     "count": 2702196
+     "count": 2557424
     },
     {
      "file": "stars_far_5_1.bin",
-     "count": 2702195
+     "count": 2557423
+    },
+    {
+     "file": "stars_far_5_2.bin",
+     "count": 2557423
     }
    ],
-   "count": 5404391,
+   "count": 7672270,
    "g_max": 22.0
   }
  ]

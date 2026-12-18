@@ -24,3 +24,7 @@ Thumbs.db
 
 # Project notes
 /*.txt
+
+# Generated data blobs (Star_Data pipeline -> copy_to_quiz.py); too big
+# for git history. Rebuild from Star_Data or restore from a backup.
+public/data/*.bin

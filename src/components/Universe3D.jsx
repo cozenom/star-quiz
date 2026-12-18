@@ -3327,7 +3327,7 @@ function Universe3D({ constellationData, stars3d, planetFacts, moonsData, smallB
                 <Universe3DSection id="stars" title="Stars">
                     <label
                         className="universe-3d-checkbox"
-                        title="Gaia's stars beyond 330 ly with distances good to 5%, at their measured positions (out to ~19,000 ly): they show as you fly out among the stars"
+                        title="Gaia DR4's stars beyond 330 ly with distances good to 5%, at their measured positions (nearly all within 20,000 ly, a few out to 37,000): they show as you fly out among the stars"
                     >
                         <input
                             type="checkbox"
