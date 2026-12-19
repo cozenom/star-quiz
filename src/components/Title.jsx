@@ -77,7 +77,7 @@ function Title({ onSelectRegularQuiz, onSelectSkyView, onSelectStudy, onSelectUn
                         <ul>
                             <li>Constellation lines: <a href="https://github.com/Stellarium/stellarium" target="_blank" rel="noopener noreferrer">Stellarium</a></li>
                             <li>Star positions: Hipparcos catalog via <a href="https://rhodesmill.org/skyfield/" target="_blank" rel="noopener noreferrer">Skyfield</a></li>
-                            <li>Star distances: Hipparcos (ESA) and <a href="https://www.cosmos.esa.int/gaia" target="_blank" rel="noopener noreferrer">Gaia DR3</a> (ESA/Gaia/DPAC)</li>
+                            <li>Star distances: Hipparcos (ESA) and <a href="https://www.cosmos.esa.int/gaia" target="_blank" rel="noopener noreferrer">Gaia DR4 and DR3</a> (ESA/Gaia/DPAC), Gaia's Catalogue of Nearby Stars (Smart et al. 2021)</li>
                             <li>Planet textures: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a> (CC BY 4.0)</li>
                             <li>Moons, asteroids and comets: <a href="https://ssd.jpl.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA/JPL Solar System Dynamics</a> (Horizons, Small-Body Database)</li>
                             <li>Our Moon's map and relief: <a href="https://svs.gsfc.nasa.gov/4720" target="_blank" rel="noopener noreferrer">NASA's Scientific Visualization Studio</a> (CGI Moon Kit: Lunar Reconnaissance Orbiter LROC and LOLA)</li>

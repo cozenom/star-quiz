@@ -172,8 +172,9 @@ export function buildStarBuffers(stars3d) {
 // stars_gaia.bin rows (float32: ra hours, dec deg, dist ly, V, B-V or NaN)
 // -> typed arrays for the GPU. These stars have no catalogue rows to pick.
 const GAIA_STRIDE = 5;
-// The GCNS sphere is complete down to faint red dwarfs, while the Gaia stars
-// beyond it (utils/farStars) stop at G 11.5 by default. Only the GCNS stars
+// The 100 pc sphere (Gaia DR4, GCNS where DR4 has none) is complete down to
+// faint red dwarfs, while the Gaia stars beyond it (utils/farStars) stop at
+// G 11.5 by default. Only the sphere's stars
 // that bright keep the "too faint to see" dim-dot floor (the shader's
 // uMinAlpha); the fainter ones show only when really visible from the
 // camera, so the sphere's edge doesn't show. V 12 is about G 11.5 for the

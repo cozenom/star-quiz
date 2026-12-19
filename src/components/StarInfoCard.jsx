@@ -99,7 +99,7 @@ function StarInfoCard({ star, lineInfo, onClose, onFlyTo, onFocus }) {
                     <div className="star-info-muted">
                         {star.src === 'lit'
                             ? 'Published estimate (its own parallax is too uncertain)'
-                            : `${star.src === 'gaia' ? 'Gaia DR3' : 'Hipparcos'} parallax`}
+                            : `${{ gaia: 'Gaia DR4', gaia3: 'Gaia DR3' }[star.src] ?? 'Hipparcos'} parallax`}
                     </div>
                 </dd>
 
